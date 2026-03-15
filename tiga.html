@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minuman | Food.Online Pky</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),url('back3.jpg');
+background-size:cover;
+background-attachment:fixed;
+font-family:sans-serif;
+}
+
+.product-card{
+background:#1f2937;
+transition:0.3s;
+}
+
+.product-card:hover{
+transform:translateY(-10px);
+}
+
+.img-box{
+aspect-ratio:1/1;
+overflow:hidden;
+border-radius:20px;
+}
+
+.img-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+</style>
+</head>
+
+<body class="text-white">
+
+<nav class="bg-gray-800 py-4 px-8 flex justify-between">
+
+<div class="font-bold text-xl">
+Food.Online Pky
+</div>
+
+<div class="flex gap-3">
+
+<a href="index.html"
+class="bg-gray-700 px-4 py-2 rounded text-sm">
+Home
+</a>
+
+<a href="dua.html"
+class="bg-yellow-400 text-black px-4 py-2 rounded text-sm">
+← Makanan
+</a>
+
+</div>
+
+</nav>
+
+
+
+<main class="max-w-7xl mx-auto py-12 px-6">
+
+<h1 class="text-4xl font-bold text-center mb-10">
+Menu Minuman
+</h1>
+
+
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+
+<script>
+
+const minuman=[
+
+{n:'Es Teh',d:'Es teh segar.',h:'8000',f:'minum1.jpg'},
+{n:'Es Jeruk',d:'Jeruk segar dingin.',h:'10000',f:'minum2.jpg'},
+{n:'Kopi Hitam',d:'Kopi hitam asli.',h:'12000',f:'minum3.jpg'},
+{n:'Cappuccino',d:'Kopi susu cappuccino.',h:'18000',f:'minum4.jpg'},
+{n:'Matcha Latte',d:'Minuman matcha creamy.',h:'20000',f:'minum5.jpg'},
+{n:'Milkshake',d:'Milkshake coklat.',h:'22000',f:'minum6.jpg'},
+{n:'Thai Tea',d:'Thai tea manis.',h:'15000',f:'minum7.jpg'},
+{n:'Jus Mangga',d:'Jus mangga segar.',h:'14000',f:'minum8.jpg'},
+{n:'Jus Alpukat',d:'Jus alpukat creamy.',h:'16000',f:'minum9.jpg'},
+{n:'Air Mineral',d:'Air mineral segar.',h:'5000',f:'minum10.jpg'}
+
+];
+
+minuman.forEach(p=>{
+
+document.write(`
+
+<div class="product-card rounded-2xl p-5 shadow-lg flex flex-col">
+
+<div class="img-box mb-4">
+<img src="${p.f}">
+</div>
+
+<h3 class="font-bold mb-2">${p.n}</h3>
+
+<span class="text-yellow-400 font-bold mb-4">
+Rp ${p.h}
+</span>
+
+<button onclick="buka('${p.n}','${p.d}','${p.h}','${p.f}')"
+class="bg-gray-700 py-2 rounded hover:bg-yellow-400 hover:text-black">
+DETAIL
+</button>
+
+</div>
+
+`);
+
+});
+
+</script>
+
+</div>
+
+</main>
+
+
+
+<div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black/70">
+
+<div class="bg-gray-800 p-8 rounded-2xl text-center max-w-sm">
+
+<img id="gambar" class="rounded-lg mb-4">
+
+<h2 id="nama" class="text-xl font-bold mb-2"></h2>
+
+<p id="desk" class="text-gray-300 mb-4"></p>
+
+<p id="harga" class="text-yellow-400 font-bold mb-6"></p>
+
+<a id="wa" target="_blank"
+class="bg-green-500 px-6 py-2 rounded text-black font-bold">
+Order WhatsApp
+</a>
+
+<br><br>
+
+<button onclick="tutup()"
+class="bg-gray-600 px-4 py-2 rounded">
+Tutup
+</button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+const nomor="6281318824330";
+
+function buka(nama,desk,harga,foto){
+
+document.getElementById("modal").classList.remove("hidden");
+document.getElementById("modal").classList.add("flex");
+
+document.getElementById("gambar").src=foto;
+document.getElementById("nama").innerText=nama;
+document.getElementById("desk").innerText=desk;
+document.getElementById("harga").innerText="Rp "+harga;
+
+document.getElementById("wa").href=
+`https://wa.me/${nomor}?text=Saya mau pesan ${nama}`;
+
+}
+
+function tutup(){
+document.getElementById("modal").classList.add("hidden");
+}
+
+</script>
+
+</body>
+</html>
