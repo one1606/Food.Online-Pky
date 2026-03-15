@@ -1,192 +1,114 @@
 <!DOCTYPE html>
-<html>
-<head>
-       <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Makanan | Food.Online Pky</title>
-
 <script src="https://cdn.tailwindcss.com"></script>
-
 <style>
-
 body{
 background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),url('back.jpg');
 background-size:cover;
 background-attachment:fixed;
 font-family:sans-serif;
 }
-
 .product-card{
 background:#1f2937;
 transition:0.3s;
 }
-
 .product-card:hover{
 transform:translateY(-10px);
 }
-
 .img-box{
 aspect-ratio:1/1;
 overflow:hidden;
 border-radius:20px;
 }
-
 .img-box img{
 width:100%;
 height:100%;
 object-fit:cover;
 }
-
 </style>
-
 </head>
-
 <body class="text-white">
 
-<nav class="bg-gray-800 py-4 px-8 flex justify-between">
-
-<div class="font-bold text-xl">
+<nav class="bg-gray-800 py-4 px-4 md:px-8 flex justify-between items-center sticky top-0 z-50">
+<div class="font-bold text-lg md:text-xl">
 Food.Online Pky
 </div>
-
-<div class="flex gap-3">
-
-<a href="index.html"
-class="bg-gray-700 px-4 py-2 rounded text-sm">
-Home
-</a>
-
-<a href="tiga.html"
-class="bg-yellow-400 text-black px-4 py-2 rounded text-sm">
-Minuman →
-</a>
-
+<div class="flex gap-2 md:gap-3">
+<a href="index.html" class="bg-gray-700 px-3 py-2 rounded text-[10px] md:text-sm">Home</a>
+<a href="tiga.html" class="bg-yellow-400 text-black px-3 py-2 rounded text-[10px] md:text-sm font-bold">Minuman →</a>
 </div>
-
 </nav>
 
+<main class="max-w-7xl mx-auto py-8 md:py-12 px-4 md:px-6">
+<h1 class="text-3xl md:text-4xl font-bold text-center mb-10">Menu Makanan</h1>
 
-
-<main class="max-w-7xl mx-auto py-12 px-6">
-
-<h1 class="text-4xl font-bold text-center mb-10">
-Menu Makanan
-</h1>
-
-
-<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
-
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-8">
 <script>
-
 const makanan=[
-
-{n:'Nasi Goreng',d:'Nasi goreng spesial dengan telur.',h:'25000',f:'foto1.jpg'},
-{n:'Mie Ayam',d:'Mie ayam gurih topping ayam.',h:'20000',f:'foto2.jpg'},
-{n:'Ayam Geprek',d:'Ayam crispy sambal pedas.',h:'22000',f:'foto3.jpg'},
-{n:'Sate Ayam',d:'Sate ayam bumbu kacang.',h:'30000',f:'foto4.jpg'},
-{n:'Bakso',d:'Bakso sapi kuah hangat.',h:'18000',f:'foto5.jpg'},
-{n:'Burger',d:'Burger daging juicy.',h:'27000',f:'foto6.jpg'},
-{n:'Pizza',d:'Pizza keju mozzarella.',h:'45000',f:'foto7.jpg'},
-{n:'Kentang Goreng',d:'Kentang goreng renyah.',h:'15000',f:'foto8.jpg'},
-{n:'Spaghetti',d:'Spaghetti saus bolognese.',h:'35000',f:'foto9.jpg'},
-{n:'Nasi Padang',d:'Nasi dengan lauk khas padang.',h:'28000',f:'foto10.jpg'}
-
+{n:'Nasi Goreng',d:'Nasi goreng spesial dengan telur.',h:'25.000',f:'foto1.jpg'},
+{n:'Mie Ayam',d:'Mie ayam gurih topping ayam.',h:'20.000',f:'foto2.jpg'},
+{n:'Ayam Geprek',d:'Ayam crispy sambal pedas.',h:'22.000',f:'foto3.jpg'},
+{n:'Sate Ayam',d:'Sate ayam bumbu kacang.',h:'30.000',f:'foto4.jpg'},
+{n:'Bakso',d:'Bakso sapi kuah hangat.',h:'18.000',f:'foto5.jpg'},
+{n:'Burger',d:'Burger daging juicy.',h:'27.000',f:'foto6.jpg'},
+{n:'Pizza',d:'Pizza keju mozzarella.',h:'45.000',f:'foto7.jpg'},
+{n:'Kentang Goreng',d:'Kentang goreng renyah.',h:'15.000',f:'foto8.jpg'},
+{n:'Spaghetti',d:'Spaghetti saus bolognese.',h:'35.000',f:'foto9.jpg'},
+{n:'Nasi Padang',d:'Nasi dengan lauk khas padang.',h:'28.000',f:'foto10.jpg'}
 ];
 
 makanan.forEach(p=>{
-
 document.write(`
-
-<div class="product-card rounded-2xl p-5 shadow-lg flex flex-col">
-
+<div class="product-card rounded-2xl p-3 md:p-5 shadow-lg flex flex-col h-full text-center md:text-left">
 <div class="img-box mb-4">
 <img src="${p.f}">
 </div>
-
-<h3 class="font-bold mb-2">${p.n}</h3>
-
-<span class="text-yellow-400 font-bold mb-4">
-Rp ${p.h}
-</span>
-
+<h3 class="font-bold mb-1 text-sm md:text-base">${p.n}</h3>
+<span class="text-yellow-400 font-bold mb-4 text-xs md:text-sm text-center">Rp ${p.h}</span>
 <button onclick="buka('${p.n}','${p.d}','${p.h}','${p.f}')"
-class="bg-gray-700 py-2 rounded hover:bg-yellow-400 hover:text-black">
+class="mt-auto bg-gray-700 py-2 rounded text-[10px] md:text-xs font-bold hover:bg-yellow-400 hover:text-black transition">
 DETAIL
 </button>
-
 </div>
-
 `);
-
 });
-
 </script>
-
 </div>
-
 </main>
 
-
-
-<div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black/70">
-
-<div class="bg-gray-800 p-8 rounded-2xl text-center max-w-sm">
-
-<img id="gambar" class="rounded-lg mb-4">
-
+<div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black/70 z-[100] p-4">
+<div class="bg-gray-800 p-6 md:p-8 rounded-2xl text-center max-w-sm w-full">
+<div class="img-box mb-4 mx-auto w-full"><img id="gambar" class="rounded-lg"></div>
 <h2 id="nama" class="text-xl font-bold mb-2"></h2>
-
-<p id="desk" class="text-gray-300 mb-4"></p>
-
-<p id="harga" class="text-yellow-400 font-bold mb-6"></p>
-
-<a id="wa" target="_blank"
-class="bg-green-500 px-6 py-2 rounded text-black font-bold">
-Order WhatsApp
-</a>
-
-<br><br>
-
-<button onclick="tutup()"
-class="bg-gray-600 px-4 py-2 rounded">
-Tutup
-</button>
-
+<p id="desk" class="text-gray-300 text-sm mb-4"></p>
+<p id="harga" class="text-yellow-400 font-bold mb-6 text-lg"></p>
+<div class="flex flex-col gap-3">
+<a id="wa" target="_blank" class="bg-green-500 py-3 rounded text-black font-bold text-sm">Order WhatsApp</a>
+<button onclick="tutup()" class="bg-gray-600 py-2 rounded text-sm">Tutup</button>
 </div>
-
 </div>
-
-
+</div>
 
 <script>
-
 const nomor="6281318824330";
-
 function buka(nama,desk,harga,foto){
-
 document.getElementById("modal").classList.remove("hidden");
 document.getElementById("modal").classList.add("flex");
-
 document.getElementById("gambar").src=foto;
 document.getElementById("nama").innerText=nama;
 document.getElementById("desk").innerText=desk;
 document.getElementById("harga").innerText="Rp "+harga;
-
-document.getElementById("wa").href=
-`https://wa.me/${nomor}?text=Saya mau pesan ${nama}`;
-
+document.getElementById("wa").href=`https://wa.me/${nomor}?text=Saya mau pesan ${nama}`;
+document.body.style.overflow = 'hidden';
 }
-
 function tutup(){
 document.getElementById("modal").classList.add("hidden");
+document.body.style.overflow = 'auto';
 }
-
 </script>
-
-</body>
-</html>
 </body>
 </html>
